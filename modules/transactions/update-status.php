@@ -4,7 +4,7 @@ require_once __DIR__ . '/../../includes/role-guard.php';
 require_once __DIR__ . '/../../config/db.php';
 
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
-    header('Location: /repairshop/modules/transactions/index.php');
+    header('Location: /modules/transactions/index.php');
     exit;
 }
 
@@ -15,7 +15,7 @@ $allowed = ['Received','Diagnosed','In Repair','For Pickup','Completed','Cancell
 
 if ($txId === 0 || !in_array($status, $allowed)) {
     $_SESSION['error'] = 'Invalid status update request.';
-    header('Location: /repairshop/modules/transactions/index.php');
+    header('Location: /modules/transactions/index.php');
     exit;
 }
 
@@ -26,13 +26,13 @@ $tx = $stmt->fetch();
 
 if (!$tx) {
     $_SESSION['error'] = 'Transaction not found.';
-    header('Location: /repairshop/modules/transactions/index.php');
+    header('Location: /modules/transactions/index.php');
     exit;
 }
 
 if (in_array($tx['status'], ['Completed', 'Cancelled'])) {
     $_SESSION['error'] = 'This transaction is already locked and cannot be updated.';
-    header('Location: /repairshop/modules/transactions/view.php?id=' . $txId);
+    header('Location: /modules/transactions/view.php?id=' . $txId);
     exit;
 }
 
@@ -73,5 +73,5 @@ $sql = 'UPDATE transactions SET ' . implode(', ', $fields) . ' WHERE transaction
 $pdo->prepare($sql)->execute($params);
 
 $_SESSION['success'] = 'Transaction status updated to "' . $status . '".';
-header('Location: /repairshop/modules/transactions/view.php?id=' . $txId);
+header('Location: /modules/transactions/view.php?id=' . $txId);
 exit;

@@ -124,7 +124,7 @@ require_once __DIR__ . '/../../includes/sidebar.php';
     <div class="card">
       <div class="card-header d-flex justify-content-between align-items-center">
         <span><i class="bi bi-clipboard2-pulse me-2 text-primary"></i>My Active Assignments</span>
-        <a href="/repairshop/modules/transactions/create.php" class="btn btn-sm btn-primary">
+        <a href="/modules/transactions/create.php" class="btn btn-sm btn-primary">
           <i class="bi bi-plus-lg me-1"></i> New Transaction
         </a>
       </div>
@@ -146,7 +146,7 @@ require_once __DIR__ . '/../../includes/sidebar.php';
                 <td colspan="6" class="text-center text-muted py-5">
                   <i class="bi bi-clipboard2 fs-3 d-block mb-2"></i>
                   No active assignments.<br>
-                  <a href="/repairshop/modules/transactions/create.php" class="btn btn-sm btn-primary mt-2">
+                  <a href="/modules/transactions/create.php" class="btn btn-sm btn-primary mt-2">
                     Create a Transaction
                   </a>
                 </td>
@@ -164,7 +164,7 @@ require_once __DIR__ . '/../../includes/sidebar.php';
                   <td><?= statusBadge($tx['status']) ?></td>
                   <td class="text-muted"><?= date('M j, Y', strtotime($tx['date_submitted'])) ?></td>
                   <td>
-                    <a href="/repairshop/modules/transactions/view.php?id=<?= $tx['transaction_id'] ?>"
+                    <a href="/modules/transactions/view.php?id=<?= $tx['transaction_id'] ?>"
                        class="btn btn-sm btn-outline-secondary">
                       <i class="bi bi-eye"></i> View
                     </a>

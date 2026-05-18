@@ -8,7 +8,7 @@ $role       = $_SESSION['user_role'];
 
 $txId = (int)($_GET['id'] ?? 0);
 if ($txId === 0) {
-    header('Location: /repairshop/modules/transactions/index.php');
+    header('Location: /modules/transactions/index.php');
     exit;
 }
 
@@ -26,7 +26,7 @@ $tx = $stmt->fetch();
 
 if (!$tx) {
     $_SESSION['error'] = 'Transaction not found.';
-    header('Location: /repairshop/modules/transactions/index.php');
+    header('Location: /modules/transactions/index.php');
     exit;
 }
 
@@ -81,7 +81,7 @@ require_once __DIR__ . '/../../includes/sidebar.php';
 
     <!-- Breadcrumb -->
     <nav class="mb-3" style="font-size:13px">
-      <a href="/repairshop/modules/transactions/index.php" class="text-muted text-decoration-none">
+      <a href="/modules/transactions/index.php" class="text-muted text-decoration-none">
         <i class="bi bi-clipboard2-pulse me-1"></i>Transactions
       </a>
       <span class="text-muted mx-2">/</span>
@@ -113,7 +113,7 @@ require_once __DIR__ . '/../../includes/sidebar.php';
             <div class="d-flex gap-2 align-items-center">
               <?= statusBadge($tx['status']) ?>
               <?php if ($role === 'admin' && !$isLocked): ?>
-                <a href="/repairshop/modules/transactions/edit.php?id=<?= $txId ?>"
+                <a href="/modules/transactions/edit.php?id=<?= $txId ?>"
                    class="btn btn-sm btn-outline-secondary">
                   <i class="bi bi-pencil"></i> Edit
                 </a>
@@ -197,7 +197,7 @@ require_once __DIR__ . '/../../includes/sidebar.php';
           <div class="card-header d-flex justify-content-between align-items-center">
             <span><i class="bi bi-box-seam me-2 text-warning"></i>Parts Used</span>
             <?php if ($role === 'admin' && !$isLocked): ?>
-              <a href="/repairshop/modules/transactions/parts.php?id=<?= $txId ?>"
+              <a href="/modules/transactions/parts.php?id=<?= $txId ?>"
                  class="btn btn-sm btn-outline-warning">
                 <i class="bi bi-plus-lg me-1"></i> Add Parts
               </a>
@@ -286,7 +286,7 @@ require_once __DIR__ . '/../../includes/sidebar.php';
             <!-- Status update — admin only -->
             <?php if ($role === 'admin' && !$isLocked): ?>
               <hr>
-              <form method="POST" action="/repairshop/modules/transactions/update-status.php">
+              <form method="POST" action="/modules/transactions/update-status.php">
                 <input type="hidden" name="transaction_id" value="<?= $txId ?>">
                 <label class="form-label fw-medium">Update Status</label>
                 <select name="status" class="form-select form-select-sm mb-2">

@@ -53,7 +53,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         }
     }
 
-    header('Location: /repairshop/modules/users/index.php');
+    header('Location: /modules/users/index.php');
     exit;
 }
 
@@ -91,7 +91,7 @@ require_once __DIR__ . '/../../includes/sidebar.php';
         <h5>Employee Accounts</h5>
         <p class="text-muted small mb-0"><?= count($users) ?> account<?= count($users) !== 1 ? 's' : '' ?></p>
       </div>
-      <a href="/repairshop/modules/users/create.php" class="btn btn-primary">
+      <a href="/modules/users/create.php" class="btn btn-primary">
         <i class="bi bi-person-plus me-1"></i> Add Employee
       </a>
     </div>
@@ -117,7 +117,7 @@ require_once __DIR__ . '/../../includes/sidebar.php';
                   <i class="bi bi-people fs-3 d-block mb-2"></i>
                   No employee accounts yet.
                   <br>
-                  <a href="/repairshop/modules/users/create.php" class="btn btn-sm btn-primary mt-2">
+                  <a href="/modules/users/create.php" class="btn btn-sm btn-primary mt-2">
                     Add First Employee
                   </a>
                 </td>

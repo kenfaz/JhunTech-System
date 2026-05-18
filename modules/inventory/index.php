@@ -61,7 +61,7 @@ require_once __DIR__ . '/../../includes/sidebar.php';
         <p class="text-muted small mb-0"><?= count($items) ?> item<?= count($items) !== 1 ? 's' : '' ?> found</p>
       </div>
       <?php if ($role === 'admin'): ?>
-        <a href="/repairshop/modules/inventory/add.php" class="btn btn-primary">
+        <a href="/modules/inventory/add.php" class="btn btn-primary">
           <i class="bi bi-plus-lg me-1"></i> Add Item
         </a>
       <?php endif; ?>
@@ -81,7 +81,7 @@ require_once __DIR__ . '/../../includes/sidebar.php';
             style="font-size:13.5px"
           >
           <?php if ($search): ?>
-            <a href="/repairshop/modules/inventory/index.php" class="btn btn-sm btn-outline-secondary">
+            <a href="/modules/inventory/index.php" class="btn btn-sm btn-outline-secondary">
               Clear
             </a>
           <?php endif; ?>
@@ -110,7 +110,7 @@ require_once __DIR__ . '/../../includes/sidebar.php';
                   <i class="bi bi-box-seam fs-3 d-block mb-2"></i>
                   <?= $search ? 'No items matched your search.' : 'No inventory items yet.' ?>
                   <?php if ($role === 'admin' && !$search): ?>
-                    <br><a href="/repairshop/modules/inventory/add.php" class="btn btn-sm btn-primary mt-2">
+                    <br><a href="/modules/inventory/add.php" class="btn btn-sm btn-primary mt-2">
                       Add First Item
                     </a>
                   <?php endif; ?>
@@ -147,7 +147,7 @@ require_once __DIR__ . '/../../includes/sidebar.php';
                     <div class="d-flex gap-1">
                       <!-- Deduct — available to everyone if item is in stock -->
                       <?php if (!$isOut): ?>
-                        <a href="/repairshop/modules/inventory/deduct.php?id=<?= $item['item_id'] ?>"
+                        <a href="/modules/inventory/deduct.php?id=<?= $item['item_id'] ?>"
                            class="btn btn-sm btn-outline-warning">
                           <i class="bi bi-dash-circle"></i> Deduct
                         </a>
@@ -155,7 +155,7 @@ require_once __DIR__ . '/../../includes/sidebar.php';
 
                       <!-- Edit — admin only -->
                       <?php if ($role === 'admin'): ?>
-                        <a href="/repairshop/modules/inventory/edit.php?id=<?= $item['item_id'] ?>"
+                        <a href="/modules/inventory/edit.php?id=<?= $item['item_id'] ?>"
                            class="btn btn-sm btn-outline-secondary">
                           <i class="bi bi-pencil"></i> Edit
                         </a>

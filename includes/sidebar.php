@@ -9,8 +9,8 @@ $initials = implode('', array_map(fn($w) => strtoupper($w[0]), explode(' ', $use
 $initials = substr($initials, 0, 2);
 
 $dashLink = $role === 'admin'
-  ? '/repairshop/modules/dashboard/admin.php'
-  : '/repairshop/modules/dashboard/employee.php';
+  ? '/modules/dashboard/admin.php'
+  : '/modules/dashboard/employee.php';
 ?>
 <aside class="sidebar">
 
@@ -34,12 +34,12 @@ $dashLink = $role === 'admin'
       </a>
     </li>
     <li>
-      <a href="/repairshop/modules/inventory/index.php" class="<?= $activePage === 'inventory' ? 'active' : '' ?>">
+      <a href="/modules/inventory/index.php" class="<?= $activePage === 'inventory' ? 'active' : '' ?>">
         <i class="bi bi-box-seam"></i> Inventory
       </a>
     </li>
     <li>
-      <a href="/repairshop/modules/transactions/index.php" class="<?= $activePage === 'transactions' ? 'active' : '' ?>">
+      <a href="/modules/transactions/index.php" class="<?= $activePage === 'transactions' ? 'active' : '' ?>">
         <i class="bi bi-clipboard2-pulse"></i> Transactions
       </a>
     </li>
@@ -50,7 +50,7 @@ $dashLink = $role === 'admin'
     <div class="sidebar-section">Admin</div>
     <ul class="sidebar-nav">
       <li>
-        <a href="/repairshop/modules/users/index.php" class="<?= $activePage === 'users' ? 'active' : '' ?>">
+        <a href="/modules/users/index.php" class="<?= $activePage === 'users' ? 'active' : '' ?>">
           <i class="bi bi-people"></i> Employees
         </a>
       </li>
@@ -60,7 +60,7 @@ $dashLink = $role === 'admin'
   <!-- Sidebar footer — user info + logout -->
   <div class="sidebar-footer">
     <div class="sidebar-user">
-      <div class="sidebar-user-avatar"><?= htmlspecialchars($initials) ?></div>
+      <div class="sidebar-user-avatar"></div>
       <div style="overflow:hidden">
         <div class="sidebar-user-name"><?= htmlspecialchars($userName) ?></div>
         <div class="sidebar-user-role"><?= htmlspecialchars($role) ?></div>
@@ -68,7 +68,7 @@ $dashLink = $role === 'admin'
     </div>
     <ul class="sidebar-nav" style="margin-top:4px">
       <li>
-        <a href="/repairshop/auth/logout.php" style="color:#fca5a5">
+        <a href="/auth/logout.php" style="color:#fca5a5">
           <i class="bi bi-box-arrow-left"></i> Log Out
         </a>
       </li>

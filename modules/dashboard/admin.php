@@ -148,7 +148,7 @@ require_once __DIR__ . '/../../includes/sidebar.php';
         <div class="card">
           <div class="card-header d-flex justify-content-between align-items-center">
             <span><i class="bi bi-clipboard2-pulse me-2 text-primary"></i>Recent Transactions</span>
-            <a href="/repairshop/modules/transactions/index.php" class="btn btn-sm btn-outline-primary">
+            <a href="/modules/transactions/index.php" class="btn btn-sm btn-outline-primary">
               View All
             </a>
           </div>
@@ -175,7 +175,7 @@ require_once __DIR__ . '/../../includes/sidebar.php';
                   <?php foreach ($recentTx as $tx): ?>
                     <tr>
                       <td>
-                        <a href="/repairshop/modules/transactions/view.php?id=<?= $tx['transaction_id'] ?>"
+                        <a href="/modules/transactions/view.php?id=<?= $tx['transaction_id'] ?>"
                            class="fw-medium text-decoration-none">
                           #<?= str_pad($tx['transaction_id'], 4, '0', STR_PAD_LEFT) ?>
                         </a>
@@ -199,7 +199,7 @@ require_once __DIR__ . '/../../includes/sidebar.php';
         <div class="card h-100">
           <div class="card-header d-flex justify-content-between align-items-center">
             <span><i class="bi bi-exclamation-triangle me-2 text-warning"></i>Low Stock Alert</span>
-            <a href="/repairshop/modules/inventory/index.php" class="btn btn-sm btn-outline-secondary">
+            <a href="/modules/inventory/index.php" class="btn btn-sm btn-outline-secondary">
               View All
             </a>
           </div>

@@ -9,7 +9,7 @@ $activePage = 'inventory';
 // ── Fetch item ─────────────────────────────────────────────
 $itemId = (int)($_GET['id'] ?? 0);
 if ($itemId === 0) {
-    header('Location: /repairshop/modules/inventory/index.php');
+    header('Location: /modules/inventory/index.php');
     exit;
 }
 
@@ -19,7 +19,7 @@ $item = $stmt->fetch();
 
 if (!$item) {
     $_SESSION['error'] = 'Item not found.';
-    header('Location: /repairshop/modules/inventory/index.php');
+    header('Location: /modules/inventory/index.php');
     exit;
 }
 
@@ -79,7 +79,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         ]);
 
         $_SESSION['success'] = 'Item "' . $values['item_name'] . '" updated successfully.';
-        header('Location: /repairshop/modules/inventory/index.php');
+        header('Location: /modules/inventory/index.php');
         exit;
     }
 }
@@ -97,7 +97,7 @@ require_once __DIR__ . '/../../includes/sidebar.php';
 
     <!-- Breadcrumb -->
     <nav class="mb-3" style="font-size:13px">
-      <a href="/repairshop/modules/inventory/index.php" class="text-muted text-decoration-none">
+      <a href="/modules/inventory/index.php" class="text-muted text-decoration-none">
         <i class="bi bi-box-seam me-1"></i>Inventory
       </a>
       <span class="text-muted mx-2">/</span>
@@ -207,7 +207,7 @@ require_once __DIR__ . '/../../includes/sidebar.php';
                 <button type="submit" class="btn btn-primary px-4">
                   <i class="bi bi-check-lg me-1"></i> Save Changes
                 </button>
-                <a href="/repairshop/modules/inventory/index.php" class="btn btn-outline-secondary px-4">
+                <a href="/modules/inventory/index.php" class="btn btn-outline-secondary px-4">
                   Cancel
                 </a>
               </div>

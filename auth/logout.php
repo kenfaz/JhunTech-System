@@ -4,5 +4,5 @@ require_once __DIR__ . '/../config/session.php';
 session_unset();
 session_destroy();
 
-header('Location: /repairshop/auth/login.php');
+header('Location: /auth/login.php');
 exit;

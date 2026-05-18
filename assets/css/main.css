@@ -23,7 +23,7 @@ body {
 
 .wrapper {
   display: flex;
-  min-height: 100vh;
+  /* min-height: 100vh; */
 }
 
 /* ── Sidebar ── */
@@ -146,6 +146,10 @@ body {
   font-weight: 600;
   color: #fff;
   flex-shrink: 0;
+  /* Profile picture of admin */
+  background-image: url("../img/admin_picture.gif");
+  background-size: cover;
+  background-position: center;
 }
 
 .sidebar-user-name {

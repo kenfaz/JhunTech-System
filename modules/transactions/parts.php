@@ -8,7 +8,7 @@ $activePage = 'transactions';
 
 $txId = (int)($_GET['id'] ?? 0);
 if ($txId === 0) {
-    header('Location: /repairshop/modules/transactions/index.php');
+    header('Location: /modules/transactions/index.php');
     exit;
 }
 
@@ -23,7 +23,7 @@ $tx = $stmt->fetch();
 
 if (!$tx || in_array($tx['status'], ['Completed','Cancelled'])) {
     $_SESSION['error'] = 'Parts cannot be added to this transaction.';
-    header('Location: /repairshop/modules/transactions/view.php?id=' . $txId);
+    header('Location: /modules/transactions/view.php?id=' . $txId);
     exit;
 }
 
@@ -92,7 +92,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $pdo->commit();
 
             $_SESSION['success'] = count($rows) . ' part(s) logged and inventory updated.';
-            header('Location: /repairshop/modules/transactions/view.php?id=' . $txId);
+            header('Location: /modules/transactions/view.php?id=' . $txId);
             exit;
         } catch (Exception $e) {
             $pdo->rollBack();
@@ -113,11 +113,11 @@ require_once __DIR__ . '/../../includes/sidebar.php';
   <div class="page-body">
 
     <nav class="mb-3" style="font-size:13px">
-      <a href="/repairshop/modules/transactions/index.php" class="text-muted text-decoration-none">
+      <a href="/modules/transactions/index.php" class="text-muted text-decoration-none">
         <i class="bi bi-clipboard2-pulse me-1"></i>Transactions
       </a>
       <span class="text-muted mx-2">/</span>
-      <a href="/repairshop/modules/transactions/view.php?id=<?= $txId ?>" class="text-muted text-decoration-none">
+      <a href="/modules/transactions/view.php?id=<?= $txId ?>" class="text-muted text-decoration-none">
         #<?= str_pad($txId, 4, '0', STR_PAD_LEFT) ?>
       </a>
       <span class="text-muted mx-2">/</span>
@@ -193,7 +193,7 @@ require_once __DIR__ . '/../../includes/sidebar.php';
                 <button type="submit" class="btn btn-warning px-4 fw-medium">
                   <i class="bi bi-check-lg me-1"></i> Save Parts & Deduct Inventory
                 </button>
-                <a href="/repairshop/modules/transactions/view.php?id=<?= $txId ?>"
+                <a href="/modules/transactions/view.php?id=<?= $txId ?>"
                    class="btn btn-outline-secondary px-4">Cancel</a>
               </div>
 
@@ -233,5 +233,5 @@ require_once __DIR__ . '/../../includes/sidebar.php';
   </div>
 </div>
 
-<script src="/repairshop/assets/js/parts-selector.js"></script>
+<script src="/assets/js/parts-selector.js"></script>
 <?php require_once __DIR__ . '/../../includes/footer.php'; ?>

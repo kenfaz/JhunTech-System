@@ -56,7 +56,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         ]);
 
         $_SESSION['success'] = 'Item "' . $values['item_name'] . '" added successfully.';
-        header('Location: /repairshop/modules/inventory/index.php');
+        header('Location: /modules/inventory/index.php');
         exit;
     }
 }
@@ -74,7 +74,7 @@ require_once __DIR__ . '/../../includes/sidebar.php';
 
     <!-- Breadcrumb -->
     <nav class="mb-3" style="font-size:13px">
-      <a href="/repairshop/modules/inventory/index.php" class="text-muted text-decoration-none">
+      <a href="/modules/inventory/index.php" class="text-muted text-decoration-none">
         <i class="bi bi-box-seam me-1"></i>Inventory
       </a>
       <span class="text-muted mx-2">/</span>
@@ -190,7 +190,7 @@ require_once __DIR__ . '/../../includes/sidebar.php';
                 <button type="submit" class="btn btn-primary px-4">
                   <i class="bi bi-plus-circle me-1"></i> Add Item
                 </button>
-                <a href="/repairshop/modules/inventory/index.php" class="btn btn-outline-secondary px-4">
+                <a href="/modules/inventory/index.php" class="btn btn-outline-secondary px-4">
                   Cancel
                 </a>
               </div>

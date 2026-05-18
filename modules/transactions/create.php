@@ -80,7 +80,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
         $txId = $pdo->lastInsertId();
         $_SESSION['success'] = 'Transaction #' . str_pad($txId, 4, '0', STR_PAD_LEFT) . ' created successfully.';
-        header('Location: /repairshop/modules/transactions/view.php?id=' . $txId);
+        header('Location: /modules/transactions/view.php?id=' . $txId);
         exit;
     }
 }
@@ -98,7 +98,7 @@ require_once __DIR__ . '/../../includes/sidebar.php';
 
     <!-- Breadcrumb -->
     <nav class="mb-3" style="font-size:13px">
-      <a href="/repairshop/modules/transactions/index.php" class="text-muted text-decoration-none">
+      <a href="/modules/transactions/index.php" class="text-muted text-decoration-none">
         <i class="bi bi-clipboard2-pulse me-1"></i>Transactions
       </a>
       <span class="text-muted mx-2">/</span>
@@ -220,7 +220,7 @@ require_once __DIR__ . '/../../includes/sidebar.php';
                 <button type="submit" class="btn btn-primary px-4">
                   <i class="bi bi-check-lg me-1"></i> Submit Transaction
                 </button>
-                <a href="/repairshop/modules/transactions/index.php" class="btn btn-outline-secondary px-4">
+                <a href="/modules/transactions/index.php" class="btn btn-outline-secondary px-4">
                   Cancel
                 </a>
               </div>

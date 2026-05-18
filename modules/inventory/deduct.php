@@ -8,7 +8,7 @@ $activePage = 'inventory';
 // ── Fetch item ─────────────────────────────────────────────
 $itemId = (int)($_GET['id'] ?? 0);
 if ($itemId === 0) {
-    header('Location: /repairshop/modules/inventory/index.php');
+    header('Location: /modules/inventory/index.php');
     exit;
 }
 
@@ -18,14 +18,14 @@ $item = $stmt->fetch();
 
 if (!$item) {
     $_SESSION['error'] = 'Item not found.';
-    header('Location: /repairshop/modules/inventory/index.php');
+    header('Location: /modules/inventory/index.php');
     exit;
 }
 
 // Block access if item is out of stock
 if ($item['quantity'] === 0) {
     $_SESSION['error'] = '"' . $item['item_name'] . '" is out of stock and cannot be deducted.';
-    header('Location: /repairshop/modules/inventory/index.php');
+    header('Location: /modules/inventory/index.php');
     exit;
 }
 
@@ -53,7 +53,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $_SESSION['success'] = 'Deducted ' . $deductQty . ' ' . $item['unit'] .
                                '(s) from "' . $item['item_name'] . '". ' .
                                'Remaining: ' . $newQty . '.';
-        header('Location: /repairshop/modules/inventory/index.php');
+        header('Location: /modules/inventory/index.php');
         exit;
     }
 }
@@ -71,7 +71,7 @@ require_once __DIR__ . '/../../includes/sidebar.php';
 
     <!-- Breadcrumb -->
     <nav class="mb-3" style="font-size:13px">
-      <a href="/repairshop/modules/inventory/index.php" class="text-muted text-decoration-none">
+      <a href="/modules/inventory/index.php" class="text-muted text-decoration-none">
         <i class="bi bi-box-seam me-1"></i>Inventory
       </a>
       <span class="text-muted mx-2">/</span>
@@ -156,7 +156,7 @@ require_once __DIR__ . '/../../includes/sidebar.php';
                 <button type="submit" class="btn btn-warning px-4 fw-medium">
                   <i class="bi bi-dash-circle me-1"></i> Confirm Deduction
                 </button>
-                <a href="/repairshop/modules/inventory/index.php" class="btn btn-outline-secondary px-4">
+                <a href="/modules/inventory/index.php" class="btn btn-outline-secondary px-4">
                   Cancel
                 </a>
               </div>

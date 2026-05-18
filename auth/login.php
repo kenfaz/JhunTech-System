@@ -4,7 +4,7 @@ require_once __DIR__ . '/../config/db.php';
 
 // Already logged in — redirect to dashboard
 if (isset($_SESSION['user_id'])) {
-    header('Location: /repairshop/index.php');
+    header('Location: /index.php');
     exit;
 }
 
@@ -21,8 +21,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $stmt = $pdo->prepare('SELECT * FROM users WHERE email = ? AND status = "active" LIMIT 1');
         $stmt->execute([$email]);
         $user = $stmt->fetch();
-
+        // echo $user['user_id'];
+        // echo $user['full_name'];
+        // echo $user['password'];
         if ($user && password_verify($password, $user['password'])) {
+            echo "Hello";
             // Regenerate session ID on login (security)
             session_regenerate_id(true);
 
@@ -37,9 +40,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
             // Redirect based on role
             if ($user['role'] === 'admin') {
-                header('Location: /repairshop/modules/dashboard/admin.php');
+                header('Location: /modules/dashboard/admin.php');
             } else {
-                header('Location: /repairshop/modules/dashboard/employee.php');
+                header('Location: /modules/dashboard/employee.php');
             }
             exit;
         } else {
@@ -56,7 +59,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
   <title>Login — RepairShop</title>
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
   <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
-  <link href="/repairshop/assets/css/main.css" rel="stylesheet">
+  <link href="/assets/css/main.css" rel="stylesheet">
   <style>
     body {
       min-height: 100vh;

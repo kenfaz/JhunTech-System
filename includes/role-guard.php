@@ -4,6 +4,6 @@ require_once __DIR__ . '/auth-guard.php';
 
 // Then check role
 if ($_SESSION['user_role'] !== 'admin') {
-    header('Location: /repairshop/modules/dashboard/employee.php');
+    header('Location: /modules/dashboard/employee.php');
     exit;
 }
